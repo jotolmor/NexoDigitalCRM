@@ -1,0 +1,28 @@
+.home-date { text-transform: none; }
+.home-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+.home-stat { display: grid; align-content: start; gap: 4px; padding: 18px 20px; }
+.home-stat h2 { margin: 0 0 4px; font-size: .75rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: .05em; }
+.home-stat strong { font-size: 1.8rem; line-height: 1.1; color: #0f172a; font-variant-numeric: tabular-nums; }
+.home-stat span { font-size: .85rem; color: #475569; overflow-wrap: anywhere; }
+.home-stat .home-stat-empty { font-size: .95rem; color: #64748b; }
+.home-timeline { padding: 20px; }
+.home-timeline h2 { margin: 0 0 12px; font-size: 1.1rem; }
+.home-timeline ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.home-timeline li { display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; }
+.home-timeline li:nth-child(odd) { background: #f8fafc; }
+.home-timeline li.is-past { opacity: .55; }
+.home-time { font-weight: 700; color: #3730a3; font-variant-numeric: tabular-nums; }
+.home-who { display: grid; gap: 2px; min-width: 0; }
+.home-who b, .home-who span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.home-who span { font-size: .82rem; color: #64748b; }
+.home-status { padding: 3px 10px; border-radius: 999px; background: #eef2ff; color: #3730a3; font-size: .75rem; font-weight: 700; white-space: nowrap; }
+.home-status.status-confirmed { background: #f0fdfa; color: #0f766e; }
+.home-status.status-completed { background: #f1f5f9; color: #475569; }
+.home-status.status-no_show { background: #fef2f2; color: #b91c1c; }
+.home-agenda-link { margin-top: 12px; }
+@media (max-width: 900px) { .home-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) {
+  .home-stats { grid-template-columns: minmax(0, 1fr); }
+  .home-timeline li { grid-template-columns: minmax(0, 1fr) auto; }
+  .home-time { grid-column: 1 / -1; }
+}

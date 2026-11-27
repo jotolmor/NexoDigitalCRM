@@ -37,9 +37,9 @@ async def main():
   await expect(page.locator('.workspace-location-value')).to_have_text('Calle Prueba, 35, Sevilla')
   await expect(page.locator('.workspace-location-form')).not_to_be_visible()
   await expect(page.locator('aside.workspace-sidebar')).to_have_count(1)
-  await expect(nav.get_by_role('button')).to_have_count(8)
-  await expect(nav.locator('[aria-current=page]')).to_have_text('Asistente')
-  await expect(page.get_by_role('heading',name='Asistente de agenda')).to_be_visible()
+  await expect(nav.get_by_role('button')).to_have_count(9)
+  await expect(nav.locator('[aria-current=page]')).to_have_text('Inicio')
+  await expect(page.get_by_role('heading',name='Inicio',exact=True)).to_be_visible()
   for width in [1440,1024,768,390,320]:
    await page.set_viewport_size({'width':width,'height':1000})
    assert await page.evaluate('document.documentElement.scrollWidth<=innerWidth'),width
@@ -64,7 +64,7 @@ async def main():
     await expect(menu).to_be_focused()
   await page.set_viewport_size({'width':1440,'height':1000})
   # Every section is available with the current state reflected accessibly.
-  for label in ['Citas','Pacientes','Profesionales','Servicios','Tratamientos','Seguimiento','Turnos de profesionales','Asistente']:
+  for label in ['Inicio','Citas','Pacientes','Profesionales','Servicios','Tratamientos','Seguimiento','Turnos de profesionales','Asistente']:
    button=nav.get_by_role('button',name=label,exact=True)
    await button.click()
    await expect(button).to_have_attribute('aria-current','page')
@@ -91,5 +91,5 @@ async def main():
   assert not errors,errors
   assert '/api/assistant/confirm' not in calls
   await browser.close()
-  print('PASS: fixed sidebar and narrow-screen drawer, 8 destinations, active state, 5 viewport sizes, animation/reduced motion, assistant history/draft, keyboard focus and logout. No production data accessed.')
+  print('PASS: fixed sidebar and narrow-screen drawer, 9 destinations, active state, 5 viewport sizes, animation/reduced motion, assistant history/draft, keyboard focus and logout. No production data accessed.')
 asyncio.run(main())
